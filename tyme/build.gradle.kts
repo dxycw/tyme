@@ -129,7 +129,7 @@ mavenPublishing {
     coordinates(
         groupId = "io.github.dxycw",
         artifactId = "tyme",
-        version = "1.0.0" // 从 gradle.properties 或版本目录读取更佳
+        version = "1.1.0" // 从 gradle.properties 或版本目录读取更佳
     )
 
     pom {
