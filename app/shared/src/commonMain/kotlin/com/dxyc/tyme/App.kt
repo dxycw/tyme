@@ -23,6 +23,7 @@ import org.jetbrains.compose.resources.painterResource
 
 import tymecs.app.shared.generated.resources.Res
 import tymecs.app.shared.generated.resources.compose_multiplatform
+import kotlin.time.Clock
 
 @Composable
 @Preview
@@ -68,7 +69,7 @@ fun App() {
 
 fun getTodaySolarDay(): SolarDay {
     // 1. 用 kotlinx-datetime 获取当前时区的“今天”
-    val today = kotlin.time.Clock.System.todayIn(TimeZone.currentSystemDefault())
+    val today = Clock.System.todayIn(TimeZone.currentSystemDefault())
 
     // 2. 交给 tyme4kt 构建 SolarDay
     return SolarDay.fromYmd(

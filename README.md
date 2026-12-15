@@ -23,26 +23,36 @@
 
 </div>
 
-# Multiplatform平台所有使用的依赖库：
+## Multiplatform平台所有使用的依赖库：
 
 | 依赖库                                 | 描述                      | 版本                                                                               | 项目更新版本 | 是否公开api |
 |----------------------------------------|---------------------------|------------------------------------------------------------------------------------|--------------|-------------|
 | org.jetbrains.kotlinx:kotlinx-datetime | KotlinX 多平台日期/时间库 | [0.8.0](https://mvnrepository.com/artifact/org.jetbrains.kotlinx/kotlinx-datetime) | 1.0.0        | 是          |
 
 
-### Gradle
+### kotlin
 
-```
-// build.gradle.kts
-dependencies {
-    implementation("io.github.dxycw:tyme:1.0.0")
+```kotlin
+
+// 在项目的 build.gradle.kts 文件中添加依赖项
+kotlin {
+    sourceSets {
+        // 多平台，
+        commonMain.dependencies {
+            // 如果使用多平台 Jetpack Compose Multiplatform 项目，请添加以下依赖项
+            implementation("io.github.dxycw:tyme:1.1.0")
+        }
+    }
 }
 
 ```
 
 ## 示例
 
+```kotlin
+
     import com.tyme.solar.SolarDay
+    import kotlinx.datetime.*
      
     fun main() {
         // 公历
@@ -59,8 +69,15 @@ dependencies {
 
         // 1406年赖买丹月20日
         println(solarDay.getHijriDay())
-    }
 
+        // === org.jetbrains.kotlinx:kotlinx-datetime 依赖库使用 ===
+        
+        // 获取系统默认时区下的今日日期
+        val today: LocalDate = Clock.System.todayIn(TimeZone.currentSystemDefault())
+        println(today) // 输出格式类似: 2000-1-1
+        
+    }
+```
 
 ## 文档
 
@@ -68,6 +85,16 @@ dependencies {
 
 
 ## 更新日志
+
+### 1.1.0
+
+* 优化 项目文档，完善使用方法、平台支持、依赖库等信息；
+* 更新 Compose Multiplatform 和 Material3 版本为 1.13.0；
+* 更新 Gradle 版本为 9.9.3；
+* 更新 AGP 版本为 9.5.3；
+* 更新 Kotlin 和 kotlinStdlib 版本为 2.5.0；
+* 更新 kotlin-wrappers 版本为 2026.12.0；
+* 更新 ktor 版本为 3.6.2；
 
 ### 1.0.0
 

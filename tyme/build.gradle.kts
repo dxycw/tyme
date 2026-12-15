@@ -76,7 +76,7 @@ kotlin {
                 implementation(libs.compose.runtime)
 
                 // KotlinX 多平台日期/时间库
-                api("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
+                api(libs.kotlinx.datetime)
             }
         }
 
